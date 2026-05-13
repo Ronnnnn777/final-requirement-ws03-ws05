@@ -85,7 +85,7 @@ CREATE TABLE `users` (
 
 INSERT INTO `users` (`id`, `username`, `password_hash`, `role`, `status`, `created_at`) VALUES
 ('2c672a7480764bc1', 'jomari', '$2y$10$j7ITdA.JQi6vpfDj6QKy3eyTxnBZ413b0z7HE.96Y5tUAZdXiaGA.', 'regular', 'active', '2026-05-03 03:59:15'),
-('81ca4b29ce198646', 'superadmin', '$2y$10$Qj20t9p6pV8lJV.ns7U9u.mdf8wj/ctPHBXm5OMDV6tXCU40nrm0G', 'super_admin', 'active', '2026-05-13 17:31:07'),
+('81ca4b29ce198646', 'superadmin', '$2y$10$Qj20t9p6pV8lJV.ns7U9u.mdf8wj/ctPHBXm5OMDV6tXCU40nrm0G', 'super_admin', 'active', '2026-03-10 17:31:07'),
 ('a6fad4c8d8fabb37', 'Aaron', '$2y$10$0u8Tk.nd/e.g7ikmrhco/eMh.Adev6neOPOmy8kouoEwptnWr.j1a', 'regular', 'active', '2026-05-13 15:54:00'),
 ('bae2ab7548dd064b', 'ivan', '$2y$10$EsgwfNEzTjQ6OAvb0dbzRebuDI/hNQg0USqXb5AMj6sCFlR4bxsay', 'admin', 'active', '2026-05-03 04:00:03');
 
