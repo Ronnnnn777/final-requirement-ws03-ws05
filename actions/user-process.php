@@ -1,4 +1,9 @@
 <?php
+if ($_SESSION['role'] === 'regular') {
+    header('Location: ?action=dashboard');
+    exit;
+}
+
 if ($action === 'users_store') {
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         verify_csrf($_POST['csrf_token']);

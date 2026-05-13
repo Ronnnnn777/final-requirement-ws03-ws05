@@ -26,11 +26,11 @@ class User {
     }
 
     public function create($data) {
-        $sql = "INSERT INTO users (id, username, password, role, status) VALUES (?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO users (id, username, password_hash, role, status) VALUES (?, ?, ?, ?, ?)";
         return $this->db->query($sql, [
             $data['id'],
             $data['username'],
-            $data['password'],
+            $data['password_hash'],
             $data['role'],
             $data['status']
         ]);
