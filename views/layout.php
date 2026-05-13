@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Gadget Inventory System — A premium inventory management platform.">
-    <title>Gadget Inventory System</title>
+    <meta name="description" content="Gadgets R Us — A premium gadget inventory management platform.">
+    <title>Gadgets R Us</title>
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,14 +19,11 @@
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -4px; margin-right: 6px; opacity: 0.8;">
                     <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
                 </svg>
-                Inventory
+                Gadgets R Us
             </a>
             <ul class="nav-links">
                 <li><a href="?action=dashboard" class="<?= ($_GET['action'] ?? '') == 'dashboard' ? 'active' : '' ?>">Dashboard</a></li>
                 <li><a href="?action=items" class="<?= strpos($_GET['action'] ?? '', 'items') !== false ? 'active' : '' ?>">Items</a></li>
-                <?php if ($_SESSION['role'] === 'regular'): ?>
-                    <li><a href="?action=cart" class="<?= ($_GET['action'] ?? '') == 'cart' ? 'active' : '' ?>">Cart</a></li>
-                <?php endif; ?>
                 <?php if ($_SESSION['role'] !== 'regular'): ?>
                     <li><a href="?action=users" class="<?= strpos($_GET['action'] ?? '', 'users') !== false ? 'active' : '' ?>">Users</a></li>
                 <?php endif; ?>
@@ -51,7 +48,7 @@
 </main>
 
 <footer>
-    <p>&copy; <?= date('Y') ?> Gadget Inventory System</p>
+    <p>&copy; <?= date('Y') ?> Gadgets R Us</p>
 </footer>
 
 </body>

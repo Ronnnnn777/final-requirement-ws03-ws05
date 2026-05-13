@@ -13,6 +13,7 @@ if ($search !== '') {
     $params[] = $search_param;
 }
 
+// Regular users only see approved items
 if ($_SESSION['role'] === 'regular') {
     $sql .= " AND status = 'approved'";
 }
@@ -32,12 +33,11 @@ ob_start();
 ?>
 <div class="header-action">
     <h1>Items</h1>
-    <?php if ($_SESSION['role'] !== 'regular'): ?>
+    <!-- All roles can add items. Regular users' items go to pending for admin approval. -->
     <a href="?action=items_add" class="btn btn-primary">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         Add Item
     </a>
-    <?php endif; ?>
 </div>
 
 <div class="card mb-4">
@@ -82,14 +82,8 @@ ob_start();
                                 <form action="?action=items_restore" method="POST" style="display:inline"><input type="hidden" name="csrf_token" value="<?= generate_csrf() ?>"><input type="hidden" name="id" value="<?= $item['id'] ?>"><button class="btn btn-sm btn-primary">Restore</button></form>
                             <?php endif; ?>
                         <?php else: ?>
-                            <form action="?action=cart_add" method="POST" style="display:inline">
-                                <input type="hidden" name="csrf_token" value="<?= generate_csrf() ?>">
-                                <input type="hidden" name="id" value="<?= $item['id'] ?>">
-                                <button class="btn btn-sm btn-primary">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-                                    Add to Cart
-                                </button>
-                            </form>
+                            <!-- Regular users can only view items, no actions available -->
+                            <span class="text-muted">—</span>
                         <?php endif; ?>
                         </div>
                     </td>
