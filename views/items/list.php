@@ -9,8 +9,8 @@ if ($search !== '') {
     $sql .= " AND (name LIKE ? OR description LIKE ?)";
     $types .= "ss";
     $search_param = "%$search%";
-    $params[] = &$search_param;
-    $params[] = &$search_param;
+    $params[] = $search_param;
+    $params[] = $search_param;
 }
 
 if ($_SESSION['role'] === 'regular') {
@@ -32,10 +32,12 @@ ob_start();
 ?>
 <div class="header-action">
     <h1>Items</h1>
+    <?php if ($_SESSION['role'] !== 'regular'): ?>
     <a href="?action=items_add" class="btn btn-primary">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         Add Item
     </a>
+    <?php endif; ?>
 </div>
 
 <div class="card mb-4">
@@ -68,21 +70,28 @@ ob_start();
                     <td style="font-variant-numeric:tabular-nums"><?= (int)$item['quantity'] ?></td>
                     <td><span class="badge badge-<?= $item['status']==='approved'?'success':($item['status']==='pending'?'warning':'danger') ?>"><?= ucfirst($item['status']) ?></span></td>
                     <td>
-                    <?php if ($_SESSION['role'] !== 'regular'): ?>
                         <div class="action-buttons-sm">
-                        <?php if ($item['status']==='pending'): ?>
-                            <form action="?action=items_approve" method="POST" style="display:inline"><input type="hidden" name="csrf_token" value="<?= generate_csrf() ?>"><input type="hidden" name="id" value="<?= $item['id'] ?>"><button class="btn btn-sm btn-success">Approve</button></form>
-                        <?php endif; ?>
-                        <?php if ($item['status']!=='archived'): ?>
-                            <a href="?action=items_edit&id=<?= $item['id'] ?>" class="btn btn-sm btn-secondary">Edit</a>
-                            <form action="?action=items_archive" method="POST" style="display:inline"><input type="hidden" name="csrf_token" value="<?= generate_csrf() ?>"><input type="hidden" name="id" value="<?= $item['id'] ?>"><button class="btn btn-sm btn-danger" onclick="return confirm('Archive this item?')">Archive</button></form>
+                        <?php if ($_SESSION['role'] !== 'regular'): ?>
+                            <?php if ($item['status']==='pending'): ?>
+                                <form action="?action=items_approve" method="POST" style="display:inline"><input type="hidden" name="csrf_token" value="<?= generate_csrf() ?>"><input type="hidden" name="id" value="<?= $item['id'] ?>"><button class="btn btn-sm btn-success">Approve</button></form>
+                            <?php endif; ?>
+                            <?php if ($item['status']!=='archived'): ?>
+                                <a href="?action=items_edit&id=<?= $item['id'] ?>" class="btn btn-sm btn-secondary">Edit</a>
+                                <form action="?action=items_archive" method="POST" style="display:inline"><input type="hidden" name="csrf_token" value="<?= generate_csrf() ?>"><input type="hidden" name="id" value="<?= $item['id'] ?>"><button class="btn btn-sm btn-danger" onclick="return confirm('Archive this item?')">Archive</button></form>
+                            <?php else: ?>
+                                <form action="?action=items_restore" method="POST" style="display:inline"><input type="hidden" name="csrf_token" value="<?= generate_csrf() ?>"><input type="hidden" name="id" value="<?= $item['id'] ?>"><button class="btn btn-sm btn-primary">Restore</button></form>
+                            <?php endif; ?>
                         <?php else: ?>
-                            <form action="?action=items_restore" method="POST" style="display:inline"><input type="hidden" name="csrf_token" value="<?= generate_csrf() ?>"><input type="hidden" name="id" value="<?= $item['id'] ?>"><button class="btn btn-sm btn-primary">Restore</button></form>
+                            <form action="?action=cart_add" method="POST" style="display:inline">
+                                <input type="hidden" name="csrf_token" value="<?= generate_csrf() ?>">
+                                <input type="hidden" name="id" value="<?= $item['id'] ?>">
+                                <button class="btn btn-sm btn-primary">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                                    Add to Cart
+                                </button>
+                            </form>
                         <?php endif; ?>
                         </div>
-                    <?php else: ?>
-                        <span class="text-muted">—</span>
-                    <?php endif; ?>
                     </td>
                 </tr>
                 <?php endforeach; ?>

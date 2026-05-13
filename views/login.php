@@ -21,6 +21,12 @@
                 <input type="password" id="password" name="password" placeholder="Enter your password" required>
             </div>
             <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+            <div style="margin-top:20px; font-size:.85rem; color:var(--text-tertiary)">
+                Don't have an account? <a href="?action=signup" style="color:var(--accent-blue); text-decoration:none">Sign Up</a>
+            </div>
+            <div style="margin-top:10px; font-size:.82rem;">
+                <a href="?action=forgot_password" style="color:var(--text-tertiary); text-decoration:none; opacity:.8">Forgot your password?</a>
+            </div>
         </form>
     </div>
 </div>

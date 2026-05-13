@@ -22,8 +22,11 @@
                 Inventory
             </a>
             <ul class="nav-links">
-                <li><a href="?action=dashboard" class="<?= ($_GET['action'] ?? '') == 'dashboard' || ($_GET['action'] ?? '') == 'home' ? 'active' : '' ?>">Dashboard</a></li>
+                <li><a href="?action=dashboard" class="<?= ($_GET['action'] ?? '') == 'dashboard' ? 'active' : '' ?>">Dashboard</a></li>
                 <li><a href="?action=items" class="<?= strpos($_GET['action'] ?? '', 'items') !== false ? 'active' : '' ?>">Items</a></li>
+                <?php if ($_SESSION['role'] === 'regular'): ?>
+                    <li><a href="?action=cart" class="<?= ($_GET['action'] ?? '') == 'cart' ? 'active' : '' ?>">Cart</a></li>
+                <?php endif; ?>
                 <?php if ($_SESSION['role'] !== 'regular'): ?>
                     <li><a href="?action=users" class="<?= strpos($_GET['action'] ?? '', 'users') !== false ? 'active' : '' ?>">Users</a></li>
                 <?php endif; ?>
